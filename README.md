@@ -1,67 +1,56 @@
-# SUPERVITY — FDE Assessment (Problem 8)
-## SAP-Style Data Reconciliation Chatbot
+# SUPERVITY — FDE Technical Screening Assessment
+## Problem 8: SAP-Style Data Reconciliation Chatbot
 
 **Live Application Link**: [https://siddarthapeddi.github.io/supervity-sap-data-reconciliation/](https://siddarthapeddi.github.io/supervity-sap-data-reconciliation/)  
 **Code Repository**: [https://github.com/siddarthapeddi/supervity-sap-data-reconciliation](https://github.com/siddarthapeddi/supervity-sap-data-reconciliation)  
-**Candidate**: Siddartha Peddi  
 
 ---
 
-## 🛠️ Setup & Local Running Instructions
+## 1. Setup Instructions
 
 ### Prerequisites
-- **Node.js**: v18.x or higher
-- **npm**: v9.x or higher
+- Node.js (v18.x or higher)
+- npm (v9.x or higher)
 
-### Local Development Setup
+### Steps to Run Locally
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/siddarthapeddi/supervity-sap-data-reconciliation.git
-cd supervity-sap-data-reconciliation
+1. Clone the repository and navigate to the project directory:
+   ```bash
+   git clone https://github.com/siddarthapeddi/supervity-sap-data-reconciliation.git
+   cd supervity-sap-data-reconciliation
+   ```
 
-# 2. Install dependencies
-npm install
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-# 3. Start local development server
-npm run dev
-```
+3. Start the local development server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173/` in your browser to view the working application.
 
-Open `http://localhost:5173/` in your browser to view the application locally.
-
-### Production Build & Deployment Commands
-
-```bash
-# Build production bundle
-npm run build
-
-# Deploy to GitHub Pages
-npx gh-pages -d dist
-```
+4. Production Build (Optional):
+   ```bash
+   npm run build
+   ```
 
 ---
 
-## 🧠 Key Assumptions Made (Judgment Under Ambiguity)
+## 2. Assumptions Made
 
-1. **Definition of "Unmatched Receipts Over $1,000"**:
-   - The underspecified phrase *"unmatched receipts"* is mathematically defined as:
-     $$\text{Unmatched Variance} = \left| \sum \text{Goods Receipt Amount (EKBE where VGABE='1')} - \sum \text{Invoice Receipt Amount (EKBE where VGABE='2')} \right| > \$1,000$$
-   - To handle ambiguity transparently, an **Ambiguity Resolution Card** is rendered in the UI with an interactive **Variance Cutoff Slider** ($100 to $10,000) allowing financial reviewers to adjust parameters dynamically.
+1. **Definition & Calculation of "Unmatched Receipts Over $1,000"**:
+   - The underspecified term *"unmatched receipts"* is defined as the absolute dollar discrepancy between total Goods Receipts (GR, transaction type `VGABE = '1'`) and total Invoice Receipts (IR, transaction type `VGABE = '2'`) recorded for a given Purchase Order header:
+     $$\text{Unmatched Variance} = \left| \sum \text{GR Amount} - \sum \text{IR Amount} \right| > \$1,000$$
+   - To resolve ambiguity transparently, the system displays an explicit **Assumption Card** with an interactive **Variance Cutoff Threshold Slider** ($100 to $10,000) allowing reviewers to adjust parameters in real time.
 
-2. **Schema & Database Mapping**:
-   - Ingests mock SAP ERP exports into an in-memory SQL database (`AlaSQL`):
+2. **Database & Schema Structure**:
+   - Standardized mock exports into three core SAP ERP tables loaded into an in-memory SQL database (`AlaSQL`):
      - `EKKO`: Purchase Order Header (PO Number, Vendor ID, Vendor Name, Document Date, Total Value).
-     - `EKPO`: Purchase Order Line Items (PO Number, Item No, Description, Quantity, Unit Price, Line Total).
-     - `EKBE`: Purchase Order History (PO Number, Item No, Transaction Type `1`=GR / `2`=IR, Document Reference, Amount).
+     - `EKPO`: Purchase Order Line Items (PO Number, Item No, Description, Quantity, Unit Price, Net Value).
+     - `EKBE`: Purchase Order History (PO Number, Item No, Transaction Type `1`=GR / `2`=IR, Reference, Amount).
 
-3. **Data Grounding vs Black-Box Generation**:
-   - In enterprise SAP financial audits, raw LLM text generation can hallucinate numbers. Therefore, the system translates natural language queries into ANSI SQL statements executed against the database.
-   - Every response presents the exact SQL query, execution timing, step-by-step join reasoning, and raw grounded data rows.
-
----
-
-## 🎥 5-Minute Video Recording Script
-
-1. **Tech Stack & Architecture (0:00 - 2:00)**: React 18, Vite, TypeScript, AlaSQL in-memory database, and Text-to-SQL intent translation engine.
-2. **Live Walkthrough & Target Query (2:00 - 4:00)**: Demonstration of *"Which POs have unmatched receipts over $1,000?"*, showing generated SQL, PO #4500010101 ($12,500 variance), the interactive ambiguity slider, and CSV export.
-3. **Design Tradeoff (4:00 - 5:00)**: Choice of deterministic SQL translation with inspectable lineage over direct black-box LLM text output for enterprise audit compliance.
+3. **Data Grounding & Auditability**:
+   - In enterprise SAP financial audits, black-box LLM generation is unreliable due to hallucination risks. It is assumed that reviewers require 100% verifiable data grounding. 
+   - Natural language prompts are translated into ANSI SQL statements executed against the database, presenting the exact generated SQL query, step-by-step join logic, and raw output data rows.
