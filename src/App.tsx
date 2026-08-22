@@ -6,7 +6,6 @@ import { ChatInterface } from './components/ChatInterface';
 import { AnalyticsCharts } from './components/AnalyticsCharts';
 import { SchemaDictionary } from './components/SchemaDictionary';
 import { CSVImporter } from './components/CSVImporter';
-import { DemoGuideModal } from './components/DemoGuideModal';
 import type { ChatMessage, SampleQuery } from './types/sap';
 import { sqlEngine } from './engine/sqlEngine';
 import { textToSqlEngine } from './engine/textToSql';
@@ -16,7 +15,6 @@ export function App() {
   const [activeTables, setActiveTables] = useState(sqlEngine.getActiveTables());
   const [isSchemaOpen, setIsSchemaOpen] = useState(false);
   const [isCSVOpen, setIsCSVOpen] = useState(false);
-  const [isDemoGuideOpen, setIsDemoGuideOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [activeQueryId, setActiveQueryId] = useState<string | undefined>('unmatched-over-1000');
 
@@ -120,7 +118,6 @@ export function App() {
       <Navbar
         onOpenSchema={() => setIsSchemaOpen(true)}
         onOpenCSVImport={() => setIsCSVOpen(true)}
-        onOpenDemoGuide={() => setIsDemoGuideOpen(true)}
         onResetData={handleResetData}
         rowCount={{
           ekko: activeTables.EKKO.length,
@@ -163,15 +160,6 @@ export function App() {
         isOpen={isCSVOpen}
         onClose={() => setIsCSVOpen(false)}
         onDataImported={handleDataImported}
-      />
-
-      <DemoGuideModal
-        isOpen={isDemoGuideOpen}
-        onClose={() => setIsDemoGuideOpen(false)}
-        onRunTargetQuery={() => {
-          const target = SAMPLE_QUERIES.find(q => q.id === 'unmatched-over-1000');
-          if (target) handleSelectSampleQuery(target);
-        }}
       />
     </div>
   );

@@ -1,10 +1,9 @@
 import React from 'react';
-import { Database, FileSpreadsheet, BookOpen, Video, RefreshCw } from 'lucide-react';
+import { Database, FileSpreadsheet, BookOpen, RefreshCw } from 'lucide-react';
 
 interface NavbarProps {
   onOpenSchema: () => void;
   onOpenCSVImport: () => void;
-  onOpenDemoGuide: () => void;
   onResetData: () => void;
   rowCount: { ekko: number; ekpo: number; ekbe: number };
 }
@@ -12,7 +11,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenSchema,
   onOpenCSVImport,
-  onOpenDemoGuide,
   onResetData,
   rowCount
 }) => {
@@ -42,16 +40,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       <div className="navbar-right">
-        <button 
-          onClick={onOpenDemoGuide}
-          className="btn-secondary text-amber-400 border-amber-500/30 hover:bg-amber-500/10"
-          title="Open 5-Minute Video Recording Guide"
-        >
-          <Video className="w-4 h-4 mr-1.5" />
-          <span>Demo Video Script</span>
-          <span className="badge-pill bg-amber-500/20 text-amber-300 text-[10px] ml-1">5 Min</span>
-        </button>
-
         <button 
           onClick={onOpenSchema}
           className="btn-secondary"
